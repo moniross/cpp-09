@@ -1,17 +1,14 @@
 #include "BitcoinExchange.hpp"
 
-BitcoinExchange::BitcoinExchange() : inputFile("")
-{
-}
+BitcoinExchange::BitcoinExchange()
+{}
 
 BitcoinExchange::BitcoinExchange(const std::string str) : inputFile(str)
-{
-}
+{}
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &obj)
-{
-	data = obj.data;
-}
+: data(obj.data), inputFile(obj.inputFile) 
+{}
 
 BitcoinExchange& BitcoinExchange::operator= (const BitcoinExchange &obj)
 {
@@ -23,8 +20,7 @@ BitcoinExchange& BitcoinExchange::operator= (const BitcoinExchange &obj)
 }
 
 BitcoinExchange::~BitcoinExchange()
-{
-}
+{}
 
 int haveSpaces(std::string &str)
 {
@@ -70,17 +66,16 @@ int parseDate(std::string &date)
 	std::stringstream ssMonth(monthString);
 	std::stringstream ssDay(dayString);
 
-
 	ssYear >> year;
 	ssMonth >> month;
 	ssDay >> day;
 
-	if (ssYear.fail() || year <= 0)
+	if (ssYear.fail() || !ssYear.eof() || year <= 0)
 	{
 		std::cout << "Error: invalid date." << std::endl;
 		return 0;
 	}
-	if (ssMonth.fail() || month <= 0 || month > 12)
+	if (ssMonth.fail() || !ssMonth.eof() || month <= 0 || month > 12)
 	{
 		std::cout << "Error: invalid date." << std::endl;
 		return 0;
@@ -97,28 +92,19 @@ int BitcoinExchange::readInput()
 {
 	std::ifstream input(inputFile.c_str());
 	if(!input.is_open() || inputFile.empty())
-	{
-		std::cout << "Error: cannot open file or empty file" << std::endl;
-		return (1);
-	}
+		throw std::runtime_error("Error: cannot open file or empty file");
 	std::string line;
 	std::string date;
 	std::string ValueString;
 	double value;
 
-	if (data.empty()) {
-		std::cout << "Error: data.csv is empty!" << std::endl;
-		return 1;
-	}
-	int firstLine = 0;
+	if (data.empty())
+		throw std::runtime_error("Error: data.csv is empty!");
+	std::getline(input, line);
+	if (line != "date | value")
+		std::cout << "Error: missing or invalid header in input file." << line << std::endl;
 	while (std::getline(input, line))
 	{
-		if (firstLine == 0 && line == "date | value")
-		{
-			firstLine = 1;
-			continue;
-		}
-		firstLine = 1;
 		size_t pos = line.find('|');
 		if (pos == std::string::npos || pos == 0)
 		{
@@ -161,8 +147,7 @@ int BitcoinExchange::readInput()
 		std::map<std::string, double>::iterator it = data.upper_bound(date);
 		if (it != data.begin())
 			--it;
-		double dataValue = it->second;
-		std::cout << date << " => " << dataValue * value << std::endl;
+		std::cout << date << " => " << value * it->second << std::endl;
 	}
 	input.close();
 	return (0);
@@ -172,10 +157,7 @@ int BitcoinExchange::readData()
 {
 	std::ifstream input("data.csv");
 	if(!input.is_open())
-	{
-		std::cout << "Error: cannot open file" << std::endl;
-		return (1);
-	}
+		throw std::runtime_error("Error: cannot open data file");
 	std::string line;
 	std::string date;
 	std::string RateString;
@@ -194,4 +176,3 @@ int BitcoinExchange::readData()
 	input.close();
 	return (0);
 }
-

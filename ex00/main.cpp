@@ -2,15 +2,21 @@
 
 int main(int argc, char **argv)
 {
-	if (argc != 2)
+	try
 	{
-		std::cout << "Error: could not open file." << std::endl;
-		return (1);
+		if (argc != 2)
+			throw std::runtime_error("Error: could not open file.");
+		BitcoinExchange obj(argv[1]);
+		obj.readData();
+		obj.readInput();
 	}
-	BitcoinExchange obj(argv[1]);
-	if (obj.readData() == 1)
+	catch(const std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
 		return 1;
-	if (obj.readInput() == 1)
-		return 1;
+	}
 	return 0;
 }
+
+// understand upper bound deeply how it work under the hood
+// handle leap year  year % 400 = 0 || (year % 4 = 0 && year %10 != 0)
