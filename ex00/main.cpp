@@ -18,5 +18,3 @@ int main(int argc, char **argv)
 	return 0;
 }
 
-// understand upper bound deeply how it work under the hood
-// handle leap year  year % 400 = 0 || (year % 4 = 0 && year %10 != 0)

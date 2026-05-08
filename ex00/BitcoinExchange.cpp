@@ -32,7 +32,33 @@ int haveSpaces(std::string &str)
 	return 0;
 }
 
-int parseDate(std::string &date)
+bool checkMonthRange(int year, int month, int day)
+{
+	if (year <= 0 || month <= 0 || month > 12 || day <= 0 || day > 31)
+		return false;
+	bool isLeap = false;
+	if (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0))
+		isLeap = true;
+	int range;
+	if (month == 2)
+		range = isLeap ? 29 : 28;
+	else if (month < 8)
+	{
+		range = 31;
+		if (month % 2 == 0 )
+			range = 30;
+	}
+	else
+	{
+		range = 30;
+		if (month % 2 == 0 )
+			range = 31;
+	}
+	return day <= range;
+}
+
+
+bool parseDate(std::string &date)
 {
 	std::stringstream ss(date);
 	std::string yearString;
@@ -45,22 +71,14 @@ int parseDate(std::string &date)
 	if (haveSpaces(date))
 	{
 		std::cout << "Error: invalid date, extra spaces." << std::endl;
-		return 0;
+		return false;
 	}
-	if (!std::getline(ss, yearString, '-'))
+	if (!std::getline(ss, yearString, '-')
+		|| !std::getline(ss, monthString, '-')
+		|| !std::getline(ss, dayString))
 	{
 		std::cout << "Error: invalid date." << std::endl;
-		return 0;
-	}
-	if (!std::getline(ss, monthString, '-'))
-	{
-		std::cout << "Error: invalid date." << std::endl;
-		return 0;
-	}
-	if (!std::getline(ss, dayString))
-	{
-		std::cout << "Error: invalid date." << std::endl;
-		return 0;
+		return false;
 	}
 	std::stringstream ssYear(yearString);
 	std::stringstream ssMonth(monthString);
@@ -70,22 +88,19 @@ int parseDate(std::string &date)
 	ssMonth >> month;
 	ssDay >> day;
 
-	if (ssYear.fail() || !ssYear.eof() || year <= 0)
+	if (ssYear.fail() || !ssYear.eof()
+		|| ssMonth.fail() || !ssMonth.eof()
+		|| ssDay.fail() || !ssDay.eof())
 	{
 		std::cout << "Error: invalid date." << std::endl;
-		return 0;
+		return false;
 	}
-	if (ssMonth.fail() || !ssMonth.eof() || month <= 0 || month > 12)
+	if (!checkMonthRange(year, month, day))
 	{
-		std::cout << "Error: invalid date." << std::endl;
-		return 0;
+		std::cout << "Error: invalid date range." << std::endl;
+		return false;
 	}
-	if (ssDay.fail() || !ssDay.eof() || day <= 0 || day > 31)
-	{
-		std::cout << "Error: invalid date." << std::endl;
-		return 0;
-	}
-	return 1;
+	return true;
 }
 
 int BitcoinExchange::readInput()
