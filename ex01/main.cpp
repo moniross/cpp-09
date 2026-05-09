@@ -8,6 +8,5 @@ int main(int argc , char **argv)
 		return (1);
 	}
 	Rpn obj(argv[1]);
-	obj.calcule();
-	return 0;
+	return(obj.calcule());
 }

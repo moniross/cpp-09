@@ -1,13 +1,11 @@
 #include "RPN.hpp"
 
-Rpn::Rpn() : expression("")
+Rpn::Rpn() : spaceFlag(-1)
 {
-	spaceFlag = -1;
 }
 
-Rpn::Rpn(const std::string str) : expression(str)
+Rpn::Rpn(const std::string str) : expression(str), spaceFlag(-1)
 {
-	spaceFlag = -1;
 }
 
 Rpn::Rpn(const Rpn &obj) : expression(obj.expression)
@@ -34,51 +32,66 @@ int Rpn::pushDigit(char c)
 {
 	if (spaceFlag == 0)
 	{
-		std::cout << "Error" << std::endl;
+		std::cout << "Error: empty argument" << std::endl;
 		return (1);
 	}
-	int nb = c - '0';
-	rpnStack.push(nb);
 	spaceFlag = 0;
+	long nb = c - '0';
+	rpnStack.push(nb);
 	return 0;
+}
+
+static void add(long a, long b, long &res)
+{
+	if ((b > 0 && a > std::numeric_limits<int>::max() - b) ||
+		(b < 0 && a < std::numeric_limits<int>::min() - b))
+		throw std::runtime_error("Error");
+	res = a + b;
+}
+
+static void sub(long a, long b, long &res)
+{
+	return add(a, -b, res);
+}
+
+static void mul(long a, long b, long &res)
+{
+	if (a != 0 && b != 0)
+	{
+		if (a > std::numeric_limits<int>::max() / b ||
+			a < std::numeric_limits<int>::min() / b)
+			throw std::runtime_error("Error");
+	}
+	res = a * b;
+}
+
+static void div(long a, long b, long &res)
+{
+	if (b == 0)
+		throw std::runtime_error("Error");
+	if (a == std::numeric_limits<int>::min() && b == -1)
+		throw std::runtime_error("Error");
+	res = a / b;
 }
 
 int Rpn::handleOperation(char c)
 {
 	if (spaceFlag == 0)
-	{
-		std::cout << "Error" << std::endl;
-		return (1);
-	}
+		throw std::runtime_error("Error");
 	spaceFlag = 0;
 	if (rpnStack.size() < 2)
-	{
-		std::cout << "Error" << std::endl;
-		return (1);
-	}
-	int nb1 = rpnStack.top();
+		throw std::runtime_error("Error");
+	long b = rpnStack.top();
 	rpnStack.pop();
-	int nb2 = rpnStack.top();
+	long a = rpnStack.top();
 	rpnStack.pop();
-	long long res;
+	long res;
 	switch (c)
 	{
-		case '+': res = static_cast<long long>(nb2) + nb1; break;
-		case '-': res = static_cast<long long>(nb2) - nb1; break;
-		case '*': res = static_cast<long long>(nb2) * nb1; break;
-		case '/':
-			if (nb1 == 0)
-			{
-				std::cout << "Error" << std::endl;
-				return 1;
-			}
-			res = static_cast<long long>(nb2) / nb1;
-			break;
-	}
-	if (res < std::numeric_limits<int>::min() || res > std::numeric_limits<int>::max())
-	{
-		std::cout << "Error" << std::endl;
-		return 1;
+		case '+': add(a, b, res); break;
+		case '-': sub(a, b, res); break;
+		case '*': mul(a, b, res); break;
+		case '/': div(a, b, res); break;
 	}
 	rpnStack.push(res);
 	return 0;
@@ -94,15 +107,22 @@ int Rpn::calcule()
 	for (size_t i = 0; i < expression.length(); i++)
 	{
 		char c = expression[i];
-		if (isdigit(c))
+		if (std::isdigit(c))
 		{
 			if (pushDigit(c) == 1)
 				return 1;
 		}
 		else if (c == '+' || c == '-' || c == '*' || c == '/')
 		{
-			if (handleOperation(c) == 1)
+			try
+			{
+				handleOperation(c);
+			}
+			catch(const std::exception& e)
+			{
+				std::cout << e.what() << std::endl;
 				return 1;
+			}
 		}
 		else if (c == ' ')
 		{

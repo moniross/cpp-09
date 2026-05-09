@@ -9,7 +9,7 @@
 class Rpn
 {
 	private:
-		std::stack<int> rpnStack;
+		std::stack<long> rpnStack;
 		const std::string expression;
 		int spaceFlag;
 	public:
@@ -19,6 +19,7 @@ class Rpn
 		Rpn& operator =(const Rpn &obj);
 		~Rpn();
 		int calcule();
+	private:
 		int pushDigit(char c);
 		int handleOperation(char c);
 };
