@@ -32,7 +32,7 @@ int Rpn::pushDigit(char c)
 {
 	if (spaceFlag == 0)
 	{
-		std::cout << "Error" << std::endl;
+		std::cerr << "Error" << std::endl;
 		return (1);
 	}
 	spaceFlag = 0;
@@ -108,7 +108,7 @@ int Rpn::calcule()
 {
 	if (expression.empty())
 	{
-		std::cout << "Error: empty argument" << std::endl;
+		std::cerr << "Error: empty argument" << std::endl;
 		return (1);
 	}
 	for (size_t i = 0; i < expression.length(); i++)
@@ -125,7 +125,7 @@ int Rpn::calcule()
 			{
 				handleOperation(c);
 			}
-			catch(const std::exception& e)
+			catch(const std::exception &e)
 			{
 				std::cout << e.what() << std::endl;
 				return 1;
@@ -138,13 +138,13 @@ int Rpn::calcule()
 		}
 		else
 		{
-			std::cout << "Error" << std::endl;
+			std::cerr << "Error" << std::endl;
 			return (1);
 		}
 	}
 	if (rpnStack.size() != 1)
 	{
-		std::cout << "Error" << std::endl;
+		std::cerr << "Error" << std::endl;
 		return (1);
 	}
 	std::cout << rpnStack.top() << std::endl;
