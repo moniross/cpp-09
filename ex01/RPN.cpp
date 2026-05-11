@@ -43,16 +43,16 @@ int Rpn::pushDigit(char c)
 
 static void add(long a, long b, long &res)
 {
-	if ((b > 0 && a > std::numeric_limits<int>::max() - b) ||
-		(b < 0 && a < std::numeric_limits<int>::min() - b))
+	if ((b > 0 && a > std::numeric_limits<long>::max() - b) ||
+		(b < 0 && a < std::numeric_limits<long>::min() - b))
 		throw std::runtime_error("Error");
 	res = a + b;
 }
 
 static void sub(long a, long b, long &res)
 {
-	if ((b > 0 && a < std::numeric_limits<int>::min() + b) ||
-		(b < 0 && a > std::numeric_limits<int>::max() + b))
+	if ((b > 0 && a < std::numeric_limits<long>::min() + b) ||
+		(b < 0 && a > std::numeric_limits<long>::max() + b))
 		throw std::runtime_error("Error");
 	res = a - b;
 }
@@ -61,8 +61,8 @@ static void mul(long a, long b, long &res)
 {
 	if (a != 0 && b != 0)
 	{
-		if (a > std::numeric_limits<int>::max() / b ||
-			a < std::numeric_limits<int>::min() / b)
+		if (a > std::numeric_limits<long>::max() / b ||
+			a < std::numeric_limits<long>::min() / b)
 			throw std::runtime_error("Error");
 	}
 	res = a * b;
@@ -72,7 +72,7 @@ static void div(long a, long b, long &res)
 {
 	if (b == 0)
 		throw std::runtime_error("Error");
-	if (a == std::numeric_limits<int>::min() && b == -1)
+	if (a == std::numeric_limits<long>::min() && b == -1)
 		throw std::runtime_error("Error");
 	res = a / b;
 }

@@ -13,7 +13,7 @@ PmergeMe::PmergeMe(int argc, char **argv)
 		throw std::invalid_argument("Error");
 	}
 	int i = 1;
-	long long nb;
+	int nb;
 	while (i < argc)
 	{
 		std::stringstream ss(argv[i]);
@@ -21,10 +21,6 @@ PmergeMe::PmergeMe(int argc, char **argv)
 		if (ss.fail() || !ss.eof() || isspace(argv[i][0]))
 		{
 			throw std::invalid_argument("Error: bad input");
-		}
-		if (nb < std::numeric_limits<int>::min() || nb > std::numeric_limits<int>::max())
-		{
-			throw std::invalid_argument("Error: number out of integer range");
 		}
 		if (nb < 0)
 		{
