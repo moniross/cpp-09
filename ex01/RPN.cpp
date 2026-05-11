@@ -32,7 +32,7 @@ int Rpn::pushDigit(char c)
 {
 	if (spaceFlag == 0)
 	{
-		std::cout << "Error: empty argument" << std::endl;
+		std::cout << "Error" << std::endl;
 		return (1);
 	}
 	spaceFlag = 0;
@@ -51,7 +51,10 @@ static void add(long a, long b, long &res)
 
 static void sub(long a, long b, long &res)
 {
-	return add(a, -b, res);
+	if ((b > 0 && a < std::numeric_limits<int>::min() + b) ||
+		(b < 0 && a > std::numeric_limits<int>::max() + b))
+		throw std::runtime_error("Error");
+	res = a - b;
 }
 
 static void mul(long a, long b, long &res)
@@ -88,10 +91,14 @@ int Rpn::handleOperation(char c)
 	long res;
 	switch (c)
 	{
-		case '+': add(a, b, res); break;
-		case '-': sub(a, b, res); break;
-		case '*': mul(a, b, res); break;
-		case '/': div(a, b, res); break;
+		case '+':
+			add(a, b, res); break;
+		case '-':
+			sub(a, b, res); break;
+		case '*':
+			mul(a, b, res); break;
+		case '/':
+			div(a, b, res); break;
 	}
 	rpnStack.push(res);
 	return 0;
