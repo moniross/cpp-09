@@ -66,7 +66,6 @@ void PmergeMe::mergeInsertion(std::vector<int>& container)
 	size_t size = container.size();
 	if (size <= 1)
 		return;
-
 	int straggler = -1;
 	if (size % 2 != 0)
 	{
@@ -74,33 +73,36 @@ void PmergeMe::mergeInsertion(std::vector<int>& container)
 		container.pop_back();
 		size--;
 	}
-	std::vector<std::pair<int, int> > pairs(size / 2);
-	size_t i = 0;
-	int j = 0;
 
+	std::vector<std::pair<int, int> > pairs(size / 2);
+	std::vector<int> winners;
+	std::vector<int> losers;
+	size_t i = 0;
+	size_t j = 0;
 	while (i < size)
 	{
 		if (container[i] >= container[i + 1])
+		{
 			pairs[j] = std::make_pair(container[i], container[i + 1]);
+			winners.push_back(container[i]);
+			losers.push_back(container[i + 1]);
+		}
 		else
+		{
 			pairs[j] = std::make_pair(container[i + 1], container[i]);
+			winners.push_back(container[i + 1]);
+			losers.push_back(container[i]);
+		}
 		i = i + 2;
 		j++;
-	}
-	std::vector<int> winners;
-	std::vector<int> losers;
-	for (size_t i = 0; i < size / 2; i++)
-	{
-		winners.push_back(pairs[i].first);
-		losers.push_back(pairs[i].second);
 	}
 	
 	mergeInsertion(winners);
 	std::vector<int> mainChain = winners;
 
-	 std::vector<int> pendChain;
-	 for (size_t i = 0; i < mainChain.size(); i++)
-	 {
+	std::vector<int> pendChain;
+	for (size_t i = 0; i < mainChain.size(); i++)
+	{
 		for (size_t j = 0; j < size / 2; j++)
 		{
 			if ( mainChain[i] == pairs[j].first)
@@ -109,7 +111,7 @@ void PmergeMe::mergeInsertion(std::vector<int>& container)
 				break;
 			}
 		}
-	 }
+	}
 
 	mainChain.insert(mainChain.begin(), pendChain[0]);
 	std::vector<int> jacobsthalSeq;
@@ -181,32 +183,35 @@ void PmergeMe::mergeInsertion(std::deque<int>& container)
 		size--;
 	}
 	std::vector<std::pair<int, int> > pairs(size / 2);
+	std::deque<int> winners;
+	std::deque<int> losers;
 	size_t i = 0;
-	int j = 0;
+	size_t j = 0;
 
 	while (i < size)
 	{
 		if (container[i] >= container[i + 1])
+		{
 			pairs[j] = std::make_pair(container[i], container[i + 1]);
+			winners.push_back(container[i]);
+			losers.push_back(container[i + 1]);
+		}
 		else
+		{
 			pairs[j] = std::make_pair(container[i + 1], container[i]);
+			winners.push_back(container[i + 1]);
+			losers.push_back(container[i]);
+		}
 		i = i + 2;
 		j++;
-	}
-	std::deque<int> winners;
-	std::deque<int> losers;
-	for (size_t i = 0; i < size / 2; i++)
-	{
-		winners.push_back(pairs[i].first);
-		losers.push_back(pairs[i].second);
 	}
 	
 	mergeInsertion(winners);
 	std::deque<int> mainChain = winners;
 
-	 std::deque<int> pendChain;
-	 for (size_t i = 0; i < mainChain.size(); i++)
-	 {
+	std::deque<int> pendChain;
+	for (size_t i = 0; i < mainChain.size(); i++)
+	{
 		for (size_t j = 0; j < size / 2; j++)
 		{
 			if ( mainChain[i] == pairs[j].first)
@@ -215,7 +220,7 @@ void PmergeMe::mergeInsertion(std::deque<int>& container)
 				break;
 			}
 		}
-	 }
+	}
 
 	mainChain.insert(mainChain.begin(), pendChain[0]);
 	std::deque<int> jacobsthalSeq;
