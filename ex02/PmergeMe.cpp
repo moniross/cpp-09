@@ -316,9 +316,9 @@ void PmergeMe::handleSorting()
 	}
 	std::cout << std::endl;
 
-	double microSeconds = static_cast<double> (vecEnd - vecStart) / CLOCKS_PER_SEC * 1000000;
-	std::cout << "Time to process a range of " << size << " elements with std::vector : " << std::fixed  << std::setprecision(5) << microSeconds << " us" << std::endl;
+	double VecTime = (static_cast<double> (vecEnd - vecStart) / CLOCKS_PER_SEC) * 1000000.0;
+	std::cout << "Time to process a range of " << size << " elements with std::vector : " << std::fixed  << std::setprecision(5) << VecTime << " us" << std::endl;
 
-	microSeconds = static_cast<double> (deqEnd - deqStart) / CLOCKS_PER_SEC * 1000000;
-	std::cout << "Time to process a range of " << size << " elements with std::deque : " << std::fixed  << std::setprecision(5)  << microSeconds << " us" << std::endl;
+	double deqTime = (static_cast<double> (deqEnd - deqStart) / CLOCKS_PER_SEC) * 1000000.0;
+	std::cout << "Time to process a range of " << size << " elements with std::deque : " << std::fixed  << std::setprecision(5) << deqTime << " us" << std::endl;
 }
