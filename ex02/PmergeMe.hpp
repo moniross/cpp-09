@@ -24,8 +24,6 @@ class PmergeMe
 		PmergeMe(const PmergeMe& obj);
 		PmergeMe& operator= (const PmergeMe& obj);
 		~PmergeMe();
-		void sortVector();
-		void sortDeque();
 		void handleSorting();
 		void mergeInsertion(std::vector<int>& container);
 		void mergeInsertion(std::deque<int>& container);

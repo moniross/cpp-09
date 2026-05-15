@@ -277,20 +277,6 @@ void PmergeMe::mergeInsertion(std::deque<int>& container)
 	container = mainChain;
 }
 
-void PmergeMe::sortVector()
-{
-	if (ve.size() < 2)
-		return;
-	mergeInsertion(ve);
-}
-
-void PmergeMe::sortDeque()
-{
-	if (ve.size() < 2)
-		return;
-	mergeInsertion(de);
-}
-
 void PmergeMe::handleSorting()
 {
 	size_t size = ve.size();
@@ -302,11 +288,11 @@ void PmergeMe::handleSorting()
 	std::cout << std::endl;
 
 	std::clock_t vecStart = std::clock();
-	sortVector();
+	mergeInsertion(ve);
 	std::clock_t vecEnd = std::clock();
 
 	std::clock_t deqStart = std::clock();
-	sortDeque();
+	mergeInsertion(de);
 	std::clock_t deqEnd = std::clock();
 
 	std::cout << "After: ";
