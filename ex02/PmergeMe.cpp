@@ -126,10 +126,10 @@ void PmergeMe::mergeInsertion(std::vector<int>& container)
 	int insertedIndex = 0;
 	for (size_t seqIndex = 0; seqIndex < jacobsthalSeq.size(); seqIndex++)
 	{
-		int jacobsthalValue = jacobsthalSeq[seqIndex];
-		if (jacobsthalValue >= (int)pendChain.size())
-			jacobsthalValue = pendChain.size() - 1;
-		for (int maxIndex = jacobsthalValue; maxIndex > insertedIndex; maxIndex--)
+		int pendingIndex = jacobsthalSeq[seqIndex] - 1;
+		if (pendingIndex >= (int)pendChain.size())
+			pendingIndex = pendChain.size() - 1;
+		for (int maxIndex = pendingIndex; maxIndex > insertedIndex; maxIndex--)
 		{
 			int pendValue = pendChain[maxIndex];
 			
@@ -157,7 +157,7 @@ void PmergeMe::mergeInsertion(std::vector<int>& container)
 			std::vector<int>::iterator pos = std::upper_bound(mainChain.begin(), it, pendValue);
 			mainChain.insert(pos, pendValue);
 		}
-		insertedIndex = jacobsthalValue;
+		insertedIndex = pendingIndex;
 	}
 
 	if (straggler != -1)
@@ -235,10 +235,10 @@ void PmergeMe::mergeInsertion(std::deque<int>& container)
 	int insertedIndex = 0;
 	for (size_t seqIndex = 0; seqIndex < jacobsthalSeq.size(); seqIndex++)
 	{
-		int jacobsthalValue = jacobsthalSeq[seqIndex];
-		if (jacobsthalValue >= (int)pendChain.size())
-			jacobsthalValue = pendChain.size() - 1;
-		for (int maxIndex = jacobsthalValue; maxIndex > insertedIndex; maxIndex--)
+		int pendingIndex = jacobsthalSeq[seqIndex];
+		if (pendingIndex >= (int)pendChain.size())
+			pendingIndex = pendChain.size() - 1;
+		for (int maxIndex = pendingIndex; maxIndex > insertedIndex; maxIndex--)
 		{
 			int pendValue = pendChain[maxIndex];
 			
@@ -266,7 +266,7 @@ void PmergeMe::mergeInsertion(std::deque<int>& container)
 			std::deque<int>::iterator pos = std::upper_bound(mainChain.begin(), it, pendValue);
 			mainChain.insert(pos, pendValue);
 		}
-		insertedIndex = jacobsthalValue;
+		insertedIndex = pendingIndex;
 	}
 
 	if (straggler != -1)
